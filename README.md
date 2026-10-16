@@ -1,57 +1,46 @@
-<<<<<<< HEAD
-# Practical Deep Learning Defaults & Custom Models and Training with TensorFlow (Task 17)
+#  Deep Learning & Neural Networks Fundamentals
 
-Default DNN configurations and their exceptions, then the TensorFlow customization stack: tensors → custom losses/metrics → custom layers/models → autodiff → custom training loops → TF Functions, plus a capstone (LayerNorm layer, two-optimizer Fashion MNIST loop).
-Continues Task 16 (Keras, initialization, Batch Norm, optimizers, schedules).
+## Overview
+This repository contains a comprehensive, 8-phase practical guide to understanding and building Neural Networks using TensorFlow and Keras. It covers everything from default DNN configurations, custom loss functions, and layers, to writing custom training loops and utilizing TensorFlow's Autodiff.
 
-## Repository structure
+##  Project Phases
 
-```
-.
-├── 01_default_dnn_configurations.ipynb   # Phase 1 – default / self-normalizing configs, 3 exceptions, 7 review answers
-├── 02_tensorflow_tour_numpy.ipynb        # Phase 2 – tensors, variables, NumPy interop, extra data structures
-├── 03_custom_loss_huber.ipynb            # Phase 3 – Huber as function / closure / Loss subclass + save & load
-├── 04_custom_components_metrics.ipynb    # Phase 4 – activation, initializer, regularizer, constraint, streaming metrics
-├── 05_custom_layers_models.ipynb         # Phase 5 – MyDense, noise layer, ResidualRegressor, ReconstructingRegressor
-├── 06_autodiff_gradients.ipynb           # Phase 6 – GradientTape, jacobian, stop_gradient, custom_gradient
-├── 07_custom_training_loops.ipynb        # Phase 7 – custom loop, validation, constraints, two optimizers
-├── 08_tf_functions_capstone.ipynb        # Phase 8 – @tf.function rules, timing, LayerNorm clone, Fashion MNIST loop
-├── 09_exercises.ipynb                    # Exercises 1–13 (CIFAR10 experiments + written answers)
-├── 10_task17_final_scores_summary.ipynb  # One scoreboard with every phase's scores
-├── t17_utils.py                          # data loading (California Housing) + results saving
-├── run_all.py                            # runs all notebooks in order (optional)
-└── results_task17/                       # scores saved by each notebook (JSON / CSV / MD)
-```
+* **Phase 1: Default DNN Configurations & Practical Guidelines**[cite: 26]
+  * Configuration comparisons between Default DNN and Self-normalizing networks[cite: 26].
+  * Guidelines for initialization (He/LeCun), activation (ELU/SELU), and normalization[cite: 26].
+* **Phase 2: A Quick Tour of TensorFlow & Using It Like NumPy**[cite: 27]
+  * Tensors, indexing, and mathematical operations[cite: 27].
+  * NumPy to TensorFlow conversions, type casting, and differences in nomenclature[cite: 27].
+  * Introduction to variables and specialized data structures (Sparse, Ragged, String, Sets, Queues)[cite: 27].
+* **Phase 3: Custom Loss Functions & Saving Custom Components**[cite: 28]
+  * Implementation of Huber loss from scratch to handle noisy regression data[cite: 28].
+  * Subclassing `keras.losses.Loss` and handling `get_config()` for proper model saving and loading[cite: 28].
+* **Phase 4: Custom Activations, Initializers, Regularizers, Constraints & Metrics**[cite: 29]
+  * Building custom function-style components like Softplus, Glorot initializer, L1 regularizer, and non-negative weights[cite: 29].
+  * Streaming metrics vs. standard metrics (implementing `HuberMetric` and `HuberMean`)[cite: 29].
+* **Phase 5: Custom Layers, Custom Models & Losses Based on Model Internals**[cite: 30]
+  * Weightless layers (`Lambda`) and stateful layers (`MyDense`)[cite: 30].
+  * Multi-input/multi-output layers and training-aware layers (e.g., Gaussian Noise)[cite: 30].
+  * Building a custom `ResidualRegressor` and adding internal model losses via reconstruction error[cite: 30].
+* **Phase 6: Computing Gradients with Autodiff**[cite: 31]
+  * Using `tf.GradientTape` for automatic differentiation and reverse-mode autodiff[cite: 31].
+  * Handling numerical stability and stopping gradients with `@tf.custom_gradient` (e.g., stable Softplus implementation)[cite: 31].
+  * Calculating Jacobians and working with persistent tapes[cite: 31].
+* **Phase 7: Custom Training Loops**[cite: 32]
+  * Writing full training loops from scratch using `tf.GradientTape` and `apply_gradients`[cite: 32].
+  * Applying different optimizers and learning rates to different model layers (e.g., lower vs. upper layers)[cite: 32].
+  * Handling metrics, validation passes, and constraints manually within the loop[cite: 32].
+* **Phase 8: TensorFlow Functions, Graphs & Capstone**[cite: 33]
+  * Converting Python functions to optimized TensorFlow graphs using `@tf.function`[cite: 33].
+  * Understanding AutoGraph, tracing rules, polymorphism, and performance speed-ups[cite: 33].
+  * Capstone A: Building a Layer Normalization layer from scratch[cite: 33].
+  * Capstone B: Custom Fashion MNIST training loop with dual optimizers and `@tf.function` integration[cite: 33].
 
-## Setup
+## Technologies & Libraries Used
+* **Language:** Python 3[cite: 26, 33]
+* **Core Libraries:** NumPy, Pandas, Matplotlib[cite: 26, 33]
+* **Deep Learning Framework:** TensorFlow 2.20.0, Keras 3.13.2[cite: 33]
 
-```bash
-pip install -r requirements.txt
-python -c "import tensorflow as tf; print(tf.__version__)"
-```
-
-Datasets download automatically: California Housing (scikit-learn), CIFAR10 and Fashion MNIST (`keras.datasets`). If California Housing cannot be downloaded, `t17_utils.py` falls back to a synthetic regression set and the notebook prints a `SYNTHETIC` warning — report scores from real runs only.
-
-## How to run
-
-Run `01 → 08`, then `09_exercises`, then `10_task17_final_scores_summary` (each notebook saves its scores to `results_task17/`), or `python run_all.py`.
-`09_exercises` trains several 20-layer networks on CIFAR10 (set `QUICK_RUN = True` in its first cell for a fast smoke test; do not report those numbers).
-
-## Keras 3 notes
-
-The code targets current TensorFlow / Keras 3. Differences from TF 2.0-era material: `learning_rate=` instead of `lr=`, `metric.reset_state()` instead of `reset_states()`, models are saved as `.keras` (weights as `.weights.h5`), `add_metric()` no longer exists (the reconstruction error is tracked with a callback), `dynamic=True` is replaced by `run_eagerly=True` in `compile()`, and layers needing the input width are given it in `__init__`.
-
-## Results
-
-Generated by running the notebooks. After running, copy numbers from `results_task17/task17_overall_scores.md`:
-
-| Item | Score |
-|---|---|
-| Phase 3: test MAE (MSE / Huber) | _fill in_ |
-| Phase 5: test MSE (MLP / custom models) | _fill in_ |
-| Phase 7: test MSE (custom loop / fit() / two optimizers) | _fill in_ |
-| Phase 8: `@tf.function` speed-up, LayerNorm max diff, Fashion MNIST accuracy | _fill in_ |
-| Exercises 1–4: CIFAR10 validation accuracy (ELU / +BN / SELU / +alpha dropout / 1cycle) | _fill in_ |
-=======
-# ML-Task-17-Practical-Deep-Learning-Defaults-Custom-Models-and-Training-with-TensorFlow
->>>>>>> 59ab3ef591dd82b9e7b0646de828e58d36bd452d
+## 📊 Datasets Handled
+* California Housing Dataset[cite: 32]
+* Fashion MNIST[cite: 33]
