@@ -1,0 +1,10 @@
+data/
+ml-latest-small/
+*.zip
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+models/
+results_task17/
